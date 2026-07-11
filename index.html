@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>永济东方驾校 - 报名费用查询</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:16px;-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+    background:linear-gradient(145deg,#0f1729 0%,#1a2440 40%,#1e3050 100%);
+    color:#e8edf5;min-height:100svh;line-height:1.5;overflow-x:hidden
+  }
+  ::-webkit-scrollbar{width:4px}
+  ::-webkit-scrollbar-thumb{background:#c99a2e;border-radius:4px}
+  .app{max-width:480px;margin:0 auto;padding:0 16px 24px;min-height:100svh;display:flex;flex-direction:column}
+
+  /* Header */
+  .header{
+    text-align:center;margin:0 -16px;padding:32px 16px 20px;
+    background:linear-gradient(180deg,rgba(232,184,75,.15) 0%,transparent 100%)
+  }
+  .header h1{font-size:1.5rem;font-weight:700;letter-spacing:2px;color:#fff}
+  .header .sub{font-size:.8rem;color:#d4b87a;margin-top:2px;letter-spacing:4px}
+  .header::after{content:'';display:block;width:60px;height:3px;background:linear-gradient(90deg,#e8b84b,#f5d77b);border-radius:2px;margin:10px auto 0}
+
+  /* Card */
+  .card{
+    background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.1);border-radius:16px;
+    padding:20px;margin-top:16px;box-shadow:0 8px 32px rgba(0,0,0,.25)
+  }
+  .card-title{
+    font-size:1.05rem;font-weight:600;margin-bottom:16px;
+    display:flex;align-items:center;gap:8px;color:#fff
+  }
+  .card-title .badge{margin-left:auto}
+
+  /* Form */
+  .form-group{margin-bottom:14px}
+  .form-group:last-child{margin-bottom:0}
+  .form-label{display:block;font-size:.82rem;color:#d4b87a;margin-bottom:5px;font-weight:500}
+  .form-select,.form-input{
+    width:100%;padding:12px 14px;border-radius:10px;
+    background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);
+    color:#fff;font-size:.92rem;appearance:none;-webkit-appearance:none;
+    outline:none;transition:border-color .25s;font-family:inherit
+  }
+  .form-select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23d4b87a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:36px
+  }
+  .form-select:focus,.form-input:focus{border-color:#e8b84b;box-shadow:0 0 0 3px rgba(232,184,75,.2)}
+  .form-input::placeholder{color:rgba(255,255,255,.3)}
+  select option{background:#0f1729;color:#fff}
+
+  /* Checkbox */
+  .checkbox-group{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer}
+  .checkbox-group input[type="checkbox"]{
+    width:20px;height:20px;accent-color:#e8b84b;border-radius:4px;cursor:pointer;flex-shrink:0
+  }
+  .checkbox-group .label-text{font-size:.88rem;color:#d0dcf0;cursor:pointer}
+  .checkbox-group .label-text small{color:#d4b87a;font-size:.78rem;display:block;margin-top:1px}
+
+  /* Buttons */
+  .btn{
+    width:100%;padding:14px;border:none;border-radius:12px;
+    font-size:1rem;font-weight:600;cursor:pointer;letter-spacing:1px;
+    transition:transform .15s,box-shadow .2s;font-family:inherit
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-primary{
+    background:linear-gradient(135deg,#e8b84b,#c99a2e);
+    color:#0f1729;box-shadow:0 4px 16px rgba(232,184,75,.35)
+  }
+  .btn-primary:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+  .btn-success{
+    background:linear-gradient(135deg,#34c759,#28a745);
+    color:#fff;box-shadow:0 4px 16px rgba(52,199,89,.35)
+  }
+
+  /* Fee Result */
+  .fee-result{display:none;margin-top:16px;animation:fadeUp .35s ease}
+  .fee-result.show{display:block}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+  .fee-table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:4px}
+  .fee-table tr{border-bottom:1px solid rgba(255,255,255,.06)}
+  .fee-table tr:last-child{border-bottom:none}
+  .fee-table td{padding:10px 4px}
+  .fee-table td:last-child{text-align:right;font-weight:500;color:#c8d8f0;min-width:70px}
+  .fee-table .label{color:#d4b87a}
+  .fee-table .total-row td{font-size:1.05rem;font-weight:700;color:#e8b84b}
+  .fee-table .discount td:last-child{color:#34c759}
+  .fee-table .extra td:last-child{color:#e8b84b}
+  .fee-table .base td:last-child{color:#fff;font-weight:600}
+
+  .grand-total-box{
+    text-align:center;margin-top:14px;padding:14px;
+    background:linear-gradient(135deg,rgba(232,184,75,.15),rgba(232,184,75,.08));
+    border-radius:10px;border:1px solid rgba(232,184,75,.2)
+  }
+  .grand-total-box .amount{font-size:1.8rem;font-weight:800;color:#e8b84b;letter-spacing:1px}
+  .grand-total-box .label{font-size:.78rem;color:#d4b87a;margin-top:2px}
+
+  /* Features */
+  .features{display:flex;flex-direction:column;gap:10px}
+  .feature-card{
+    display:flex;align-items:center;gap:14px;
+    padding:14px 16px;border-radius:12px;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)
+  }
+  .feature-icon{
+    width:42px;height:42px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0
+  }
+  .feature-icon.map{background:linear-gradient(135deg,rgba(232,184,75,.25),rgba(232,184,75,.1))}
+  .feature-icon.car{background:linear-gradient(135deg,rgba(245,166,35,.25),rgba(245,166,35,.1))}
+  .feature-icon.check{background:linear-gradient(135deg,rgba(52,199,89,.25),rgba(52,199,89,.1))}
+  .feature-text h3{font-size:.92rem;font-weight:600;color:#fff;margin-bottom:2px}
+  .feature-text p{font-size:.78rem;color:#d4b87a;line-height:1.4}
+
+  /* Toast */
+  .toast{
+    display:none;margin-top:14px;padding:14px 16px;border-radius:12px;
+    text-align:center;font-size:.9rem;animation:fadeUp .35s ease
+  }
+  .toast.show{display:block}
+  .toast-success{
+    background:linear-gradient(135deg,rgba(52,199,89,.15),rgba(52,199,89,.05));
+    border:1px solid rgba(52,199,89,.25);color:#b8e6c8
+  }
+  .toast-warning{
+    background:linear-gradient(135deg,rgba(245,166,35,.12),rgba(245,166,35,.04));
+    border:1px solid rgba(245,166,35,.25);color:#e8d5a0
+  }
+  .toast .big{font-size:1.8rem;display:block;margin-bottom:6px}
+  .toast .big-sm{font-size:1.4rem;display:block;margin-bottom:4px}
+
+  /* Tags */
+  .tag{
+    display:inline-block;padding:2px 10px;border-radius:20px;
+    font-size:.7rem;font-weight:500;letter-spacing:.5px
+  }
+  .tag-hot{background:linear-gradient(135deg,#ff6b6b,#ee5a24);color:#fff}
+  .tag-new{background:linear-gradient(135deg,#e8b84b,#c99a2e);color:#0f1729}
+
+  /* Footer */
+  .footer{
+    margin-top:auto;padding:24px 0 16px;text-align:center;
+    border-top:1px solid rgba(255,255,255,.06);margin-top:24px
+  }
+  .footer p{font-size:.78rem;color:#6a8eb0;line-height:1.8}
+  .footer .highlight{color:#e8b84b}
+
+  /* Entrance animation */
+  .app>*{animation:entrance .45s ease both}
+  .app>*:nth-child(1){animation-delay:0s}
+  .app>*:nth-child(2){animation-delay:.05s}
+  .app>*:nth-child(3){animation-delay:.1s}
+  .app>*:nth-child(4){animation-delay:.15s}
+  .app>*:nth-child(5){animation-delay:.2s}
+  @keyframes entrance{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ===== Admin overlay & panel ===== */
+  .admin-overlay{
+    display:none;position:fixed;inset:0;z-index:999;
+    background:rgba(0,0,0,.65);backdrop-filter:blur(6px);
+    align-items:center;justify-content:center;padding:24px
+  }
+  .admin-overlay.show{display:flex}
+  .admin-modal{
+    background:linear-gradient(145deg,#1a2440,#0f1729);
+    border:1px solid rgba(232,184,75,.25);border-radius:20px;
+    padding:28px 24px;max-width:380px;width:100%;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);animation:fadeUp .3s ease
+  }
+  .admin-modal h2{text-align:center;font-size:1.1rem;color:#e8b84b;margin-bottom:6px}
+  .admin-modal .hint{text-align:center;font-size:.78rem;color:#6a8eb0;margin-bottom:20px}
+  .admin-modal .form-input{text-align:center;font-size:1.3rem;letter-spacing:8px}
+
+  .admin-panel{display:none;flex-direction:column;gap:0;position:fixed;inset:0;z-index:998;
+    background:linear-gradient(145deg,#0f1729,#1a2440);padding:0;overflow-y:auto}
+  .admin-panel.show{display:flex}
+  .admin-panel .admin-header{
+    position:sticky;top:0;z-index:2;
+    background:linear-gradient(180deg,rgba(232,184,75,.12),transparent);
+    padding:20px 16px 14px;text-align:center
+  }
+  .admin-panel .admin-header h2{font-size:1.15rem;color:#e8b84b}
+  .admin-panel .admin-header .count{font-size:.8rem;color:#6a8eb0;margin-top:2px}
+  .admin-panel .admin-body{padding:0 16px 24px;flex:1}
+  .admin-panel .admin-close{
+    position:absolute;top:20px;left:16px;
+    background:none;border:none;color:#6a8eb0;font-size:.85rem;cursor:pointer;padding:6px 10px
+  }
+  .admin-panel .admin-close:hover{color:#e8b84b}
+
+  .admin-record{
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+    border-radius:12px;padding:14px 16px;margin-bottom:10px;
+    display:flex;align-items:center;gap:12px
+  }
+  .admin-record .info{flex:1;min-width:0}
+  .admin-record .info .name{font-size:.92rem;font-weight:600;color:#fff}
+  .admin-record .info .phone{font-size:.82rem;color:#d4b87a;margin-top:1px}
+  .admin-record .info .time{font-size:.72rem;color:#6a8eb0;margin-top:2px}
+  .admin-record .status{flex-shrink:0}
+  .admin-record .status .badge{
+    display:inline-block;padding:4px 12px;border-radius:20px;
+    font-size:.75rem;font-weight:500
+  }
+  .admin-record .status .badge.pending{background:rgba(245,166,35,.15);color:#f5a623;border:1px solid rgba(245,166,35,.25)}
+  .admin-record .status .badge.contacted{background:rgba(52,199,89,.15);color:#34c759;border:1px solid rgba(52,199,89,.25)}
+  .admin-record .actions{flex-shrink:0}
+  .admin-record .actions .btn-sm{
+    padding:6px 14px;border-radius:8px;border:none;
+    font-size:.78rem;font-weight:500;cursor:pointer;transition:all .15s;
+    font-family:inherit
+  }
+  .admin-record .actions .btn-sm:active{transform:scale(.95)}
+  .admin-record .actions .btn-contact{
+    background:linear-gradient(135deg,#e8b84b,#c99a2e);
+    color:#0f1729
+  }
+  .admin-record .actions .btn-disabled{
+    background:rgba(255,255,255,.08);color:#6a8eb0;cursor:default
+  }
+  .admin-empty{
+    text-align:center;padding:40px 20px;color:#6a8eb0;font-size:.9rem
+  }
+  .admin-empty .big{font-size:2.5rem;display:block;margin-bottom:10px}
+
+  @media(min-width:481px){
+    .app{max-width:440px;padding:0 20px 24px}
+    .header h1{font-size:1.65rem}
+  }
+  @media(max-width:360px){
+    .card{padding:16px;border-radius:14px}
+    .fee-table{font-size:.82rem}
+    .grand-total-box .amount{font-size:1.5rem}
+    .header h1{font-size:1.25rem}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <h1>🚗 永济东方驾校</h1>
+    <div class="sub">永济人自己的驾校</div>
+  </header>
+
+  <!-- ===== MODULE 1: FEE QUERY ===== -->
+  <section class="card">
+    <div class="card-title">
+      <span>💰</span> 报名费用查询
+      <span class="tag tag-hot badge">透明报价</span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">所在地区</label>
+      <select id="region" class="form-select">
+        <option value="local">永济本地</option>
+        <option value="outside">外地（非永济）</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">驾照类型</label>
+      <select id="licenseType" class="form-select">
+        <option value="C1">C1（手动挡）</option>
+        <option value="C2">C2（自动挡）</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">身份</label>
+      <select id="identity" class="form-select">
+        <option value="general">社会人士</option>
+        <option value="student">学生（凭学生证）</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="checkbox-group">
+        <input type="checkbox" id="insurance">
+        <span class="label-text">
+          补考保险 <small>科目二/三挂科免补考费 · 200元</small>
+        </span>
+      </label>
+    </div>
+
+    <button class="btn btn-primary" id="queryBtn">🔍 查询费用</button>
+
+    <div class="fee-result" id="feeResult">
+      <table class="fee-table">
+        <tbody id="feeTableBody"></tbody>
+      </table>
+      <div class="grand-total-box">
+        <div class="amount" id="grandTotal">0</div>
+        <div class="label">预计总费用（元）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MODULE 2: WHY CHOOSE US ===== -->
+  <section class="card">
+    <div class="card-title">
+      <span>⭐</span> 为什么选东方驾校
+      <span class="tag tag-new badge">口碑之选</span>
+    </div>
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon map">📍</div>
+        <div class="feature-text">
+          <h3>本地练 · 本地考</h3>
+          <p>永济本地练车、本地考试，不用跑远路，省心省力</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon check">✅</div>
+        <div class="feature-text">
+          <h3>最快 45 天拿证</h3>
+          <p>绿色通道优先排考，科二科三连考，效率拉满</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon car">🚗</div>
+        <div class="feature-text">
+          <h3>教练车新 · 全空调</h3>
+          <p>2024 款全新教练车，夏季全天空调开放，练车不遭罪</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MODULE 3: BOOKING ===== -->
+  <section class="card">
+    <div class="card-title">
+      <span>📅</span> 预约免费试学
+      <span class="tag tag-hot badge">今日可约</span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">您的姓名</label>
+      <input class="form-input" id="bookingName" type="text" placeholder="请输入姓名" maxlength="20">
+    </div>
+    <div class="form-group">
+      <label class="form-label">手机号码</label>
+      <input class="form-input" id="bookingPhone" type="tel" placeholder="请输入手机号" maxlength="11" inputmode="numeric">
+    </div>
+
+    <button class="btn btn-success" id="bookBtn">📞 立即预约</button>
+
+    <div class="toast toast-success" id="bookingToast">
+      <span class="big">✅</span>
+      预约成功！<br>我们将在 <strong>30 分钟内</strong> 联系您
+    </div>
+    <div class="toast toast-warning" id="infoToast">
+      <span class="big-sm">📋</span>
+      <span id="infoToastText"></span>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>
+      🏠 地址：永济市东方驾校（导航可到）<br>
+      📞 电话：<span class="highlight">0359-8081122</span>　📱 <span class="highlight">138 3598 1122</span><br>
+      <span style="color:#4a6a8a;font-size:.72rem">© 东方驾校 · 永济市机动车驾驶员培训学校</span>
+    </p>
+  </footer>
+
+</div>
+
+<!-- ===== ADMIN PASSWORD MODAL ===== -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-modal">
+    <h2>🔐 管理员入口</h2>
+    <div class="hint">请输入管理密码</div>
+    <input class="form-input" id="adminPwdInput" type="password" placeholder="······" maxlength="20" autocomplete="off">
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="btn btn-primary" id="adminPwdSubmit" style="flex:1">确认</button>
+      <button class="btn" id="adminPwdCancel" style="flex:1;background:rgba(255,255,255,.06);color:#6a8eb0">取消</button>
+    </div>
+    <div class="toast toast-warning" id="adminPwdError" style="margin-top:10px">
+      <span id="adminPwdErrorText">密码错误</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN PANEL ===== -->
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-header">
+    <button class="admin-close" id="adminCloseBtn">← 返回</button>
+    <h2>📋 预约管理</h2>
+    <div class="count" id="adminCount">共 0 条记录</div>
+  </div>
+  <div class="admin-body" id="adminBody"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  const regionEl     = document.getElementById('region');
+  const licenseEl    = document.getElementById('licenseType');
+  const identityEl   = document.getElementById('identity');
+  const insuranceEl  = document.getElementById('insurance');
+  const queryBtn     = document.getElementById('queryBtn');
+  const feeResult    = document.getElementById('feeResult');
+  const feeBody      = document.getElementById('feeTableBody');
+  const grandTotalEl = document.getElementById('grandTotal');
+
+  const bookingName   = document.getElementById('bookingName');
+  const bookingPhone  = document.getElementById('bookingPhone');
+  const bookBtn       = document.getElementById('bookBtn');
+  const bookingToast  = document.getElementById('bookingToast');
+  const infoToast     = document.getElementById('infoToast');
+  const infoToastText = document.getElementById('infoToastText');
+
+  /* ===== Fee Calculator ===== */
+  function calcFee(){
+    const region   = regionEl.value;
+    const license  = licenseEl.value;
+    const identity = identityEl.value;
+    const ins      = insuranceEl.checked;
+
+    const baseFee     = license === 'C1' ? 2680 : 2980;
+    const examFee     = 800;
+    const insurance   = ins ? 200 : 0;
+    const studentDisc = identity === 'student' ? -200 : 0;
+    const tempFee     = region === 'outside' ? 500 : 0;
+
+    const total = baseFee + examFee + insurance + studentDisc + tempFee;
+
+    let rows = '';
+    const addRow = (label, amount, cls) => {
+      const sign = amount > 0 ? '+ ' : '';
+      rows += '<tr class="' + cls + '"><td class="label">' + label + '</td><td>' + sign + amount + ' 元</td></tr>';
+    };
+    addRow('报名费（' + license + '）', baseFee, 'base');
+    addRow('考试费（科目一至四）', examFee, '');
+    if(insurance > 0) addRow('补考保险', insurance, 'extra');
+    if(studentDisc < 0) addRow('学生优惠', studentDisc, 'discount');
+    if(tempFee > 0) addRow('外地暂住证费', tempFee, 'extra');
+
+    feeBody.innerHTML = rows;
+    grandTotalEl.textContent = total;
+    feeResult.classList.add('show');
+  }
+
+  /* ===== Booking ===== */
+  function hideAllToasts(){
+    bookingToast.classList.remove('show');
+    infoToast.classList.remove('show');
+  }
+
+  function showWarning(text){
+    infoToastText.textContent = text;
+    infoToast.classList.add('show');
+    bookingToast.classList.remove('show');
+  }
+
+  function showSuccess(){
+    bookingToast.classList.add('show');
+    infoToast.classList.remove('show');
+  }
+
+  bookBtn.addEventListener('click', function(){
+    const name  = bookingName.value.trim();
+    const phone = bookingPhone.value.trim();
+
+    if(!name){ showWarning('请输入您的姓名'); bookingName.focus(); return; }
+    if(!phone){ showWarning('请输入手机号码'); bookingPhone.focus(); return; }
+    if(!/^1\d{10}$/.test(phone)){ showWarning('请输入正确的 11 位手机号'); bookingPhone.focus(); return; }
+
+    const record = { name: name, phone: phone, time: new Date().toLocaleString('zh-CN') };
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem('dongfang_booking') || '[]'); } catch(e){ list = []; }
+    list.unshift(record);
+    if(list.length > 50) list = list.slice(0, 50);
+    localStorage.setItem('dongfang_booking', JSON.stringify(list));
+
+    showSuccess();
+
+    bookingName.value = '';
+    bookingPhone.value = '';
+
+    if(window._toastTimer) clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(function(){
+      bookingToast.classList.remove('show');
+    }, 5000);
+  });
+
+  /* ===== Enter key support ===== */
+  bookingName.addEventListener('keydown', function(e){
+    if(e.key === 'Enter') bookBtn.click();
+  });
+  bookingPhone.addEventListener('keydown', function(e){
+    if(e.key === 'Enter') bookBtn.click();
+  });
+
+  /* ===== Trigger initial fee calc on load ===== */
+  calcFee();
+
+  // Recalc on Enter from selects
+  regionEl.addEventListener('change', calcFee);
+  licenseEl.addEventListener('change', calcFee);
+  identityEl.addEventListener('change', calcFee);
+  insuranceEl.addEventListener('change', calcFee);
+
+  /* ===== Hidden Admin Entry (tap subtitle 5×) ===== */
+  var tapCount = 0, tapTimer = null;
+  document.querySelector('.header .sub').addEventListener('click', function(){
+    tapCount++;
+    if(tapTimer) clearTimeout(tapTimer);
+    if(tapCount >= 5){
+      tapCount = 0;
+      openAdminModal();
+      return;
+    }
+    tapTimer = setTimeout(function(){ tapCount = 0; }, 1500);
+  });
+
+  var adminOverlay   = document.getElementById('adminOverlay');
+  var adminPwdInput  = document.getElementById('adminPwdInput');
+  var adminPwdSubmit = document.getElementById('adminPwdSubmit');
+  var adminPwdCancel = document.getElementById('adminPwdCancel');
+  var adminPwdError  = document.getElementById('adminPwdError');
+  var adminPanel     = document.getElementById('adminPanel');
+  var adminBody      = document.getElementById('adminBody');
+  var adminCount     = document.getElementById('adminCount');
+  var adminCloseBtn  = document.getElementById('adminCloseBtn');
+
+  function openAdminModal(){
+    adminOverlay.classList.add('show');
+    adminPwdError.classList.remove('show');
+    adminPwdInput.value = '';
+    setTimeout(function(){ adminPwdInput.focus(); }, 100);
+  }
+
+  function closeAdminModal(){
+    adminOverlay.classList.remove('show');
+  }
+
+  function renderAdminPanel(){
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem('dongfang_booking') || '[]'); } catch(e){ list = []; }
+
+    adminCount.textContent = '共 ' + list.length + ' 条记录';
+
+    if(!list.length){
+      adminBody.innerHTML = '<div class="admin-empty"><span class="big">📭</span>暂无预约记录</div>';
+      return;
+    }
+
+    var html = '';
+    for(var i = 0; i < list.length; i++){
+      var r = list[i];
+      var name  = r.name || '—';
+      var phone = r.phone || '—';
+      var time  = r.time || '—';
+      var contacted = r.contacted === true;
+      var statusHtml = contacted
+        ? '<span class="badge contacted">已联系</span>'
+        : '<span class="badge pending">待联系</span>';
+      var btnHtml = contacted
+        ? '<button class="btn-sm btn-disabled" disabled>已联系</button>'
+        : '<button class="btn-sm btn-contact" data-idx="' + i + '">标记已联系</button>';
+
+      html += '<div class="admin-record">'
+        + '<div class="info">'
+        + '<div class="name">' + escapeHtml(name) + '</div>'
+        + '<div class="phone">📞 ' + escapeHtml(phone) + '</div>'
+        + '<div class="time">🕐 ' + escapeHtml(time) + '</div>'
+        + '</div>'
+        + '<div class="status">' + statusHtml + '</div>'
+        + '<div class="actions">' + btnHtml + '</div>'
+        + '</div>';
+    }
+    adminBody.innerHTML = html;
+
+    // Bind "标记已联系" buttons
+    adminBody.querySelectorAll('.btn-contact').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var idx = parseInt(this.getAttribute('data-idx'), 10);
+        markContacted(idx);
+      });
+    });
+  }
+
+  function markContacted(idx){
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem('dongfang_booking') || '[]'); } catch(e){ list = []; }
+    if(idx >= 0 && idx < list.length){
+      list[idx].contacted = true;
+      localStorage.setItem('dongfang_booking', JSON.stringify(list));
+    }
+    renderAdminPanel();
+  }
+
+  function escapeHtml(str){
+    var d = document.createElement('div');
+    d.appendChild(document.createTextNode(str));
+    return d.innerHTML;
+  }
+
+  // Password submit
+  adminPwdSubmit.addEventListener('click', function(){
+    if(adminPwdInput.value === '123456'){
+      closeAdminModal();
+      adminPanel.classList.add('show');
+      renderAdminPanel();
+    } else {
+      adminPwdError.classList.add('show');
+      adminPwdInput.value = '';
+      adminPwdInput.focus();
+    }
+  });
+
+  // Enter key on password input
+  adminPwdInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter') adminPwdSubmit.click();
+  });
+
+  // Cancel
+  adminPwdCancel.addEventListener('click', closeAdminModal);
+
+  // Close admin panel
+  adminCloseBtn.addEventListener('click', function(){
+    adminPanel.classList.remove('show');
+  });
+
+  // Click overlay background to close
+  adminOverlay.addEventListener('click', function(e){
+    if(e.target === adminOverlay) closeAdminModal();
+  });
+})();
+</script>
+</body>
+</html>
